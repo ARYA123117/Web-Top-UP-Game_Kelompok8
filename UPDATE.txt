@@ -1,0 +1,24 @@
+UPDATE 3 - Cek ID gratis (provider isan, tanpa API key) + katalog 16 game
+
+Pasang SETELAH Update 2 (mode manual).
+
+1. Ekstrak zip ini LANGSUNG ke folder project suki-cell kamu (timpa file yang sama).
+2. Di file .env, tambahkan/ubah:
+
+     SUKI_MODE=manual
+     SUKI_NICK_PROVIDER=isan
+     ISAN_BASE_URL=https://api.isan.eu.org/nickname
+
+   (KOKINPAY_API_KEY tidak perlu diisi lagi.)
+
+3. Di terminal, di dalam folder project:
+
+     php artisan config:clear
+     php artisan db:seed
+     npm run build
+
+   db:seed aman diulang: hanya menambah game & produk contoh yang belum ada,
+   dan mengisi kode cek nickname untuk game lama bila masih kosong.
+
+4. Buka toko: 16 game muncul. Buka halaman Mobile Legends / Free Fire, isi ID, tekan "Cek ID".
+   Harga & nominal adalah CONTOH. Ubah di Admin > Produk.
