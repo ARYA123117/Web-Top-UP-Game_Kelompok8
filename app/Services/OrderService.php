@@ -113,6 +113,16 @@ class OrderService
                         'payment_type' => $paymentType ?: $locked->payment_type,
                     ]);
                     $becamePaid = true;
+
+                    // Demo: pengiriman item disimulasikan, pesanan langsung selesai (hanya mode semi).
+                    if (config('suki.mode') === 'semi' && config('suki.demo_delivery')) {
+                        $locked->update([
+                            'status' => Order::SUCCESS,
+                            'processing_at' => now(),
+                            'completed_at' => now(),
+                            'admin_note' => trim($locked->admin_note."\nPengiriman item disimulasikan otomatis (mode demo)."),
+                        ]);
+                    }
                 }
 
                 return;

@@ -31,6 +31,7 @@ class DashboardController extends Controller
             'paid_stuck' => Order::query()->where('status', Order::PAID)->count(),
             'needs_refund' => Order::query()->where('needs_refund', true)->count(),
             'pending_payment' => Order::query()->where('status', Order::PENDING)->count(),
+            'tickets' => \App\Models\Ticket::query()->where('status', 'open')->count(),
         ];
 
         // Omzet 7 hari terakhir (pesanan berhasil)

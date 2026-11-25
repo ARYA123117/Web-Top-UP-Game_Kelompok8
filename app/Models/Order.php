@@ -49,6 +49,11 @@ class Order extends Model
         return $this->belongsTo(Game::class);
     }
 
+    public function tickets(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Ticket::class)->latest();
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

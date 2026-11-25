@@ -12,9 +12,11 @@
 </head>
 <body class="min-h-screen">
 @php
+    $openTickets = \App\Models\Ticket::query()->where('status', 'open')->count();
     $nav = [
         ['admin.dashboard', 'Dashboard', 'dashboard', 'admin.dashboard'],
         ['admin.orders.index', 'Pesanan', 'receipt', 'admin.orders.*'],
+        ['admin.tickets.index', 'Keluhan', 'chat', 'admin.tickets.*'],
         ['admin.games.index', 'Game', 'gamepad', 'admin.games.*'],
         ['admin.products.index', 'Produk', 'cube', 'admin.products.*'],
         ['admin.hero.index', 'Slide hero', 'star', 'admin.hero.*'],
@@ -47,6 +49,9 @@
                 <a href="{{ route($route) }}"
                    class="flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs($pattern) ? 'bg-gradient-to-r from-violet-600/40 to-fuchsia-600/20 text-white ring-1 ring-inset ring-violet-400/30' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
                     <x-icon :name="$icon" class="h-[1.15rem] w-[1.15rem]" /> {{ $label }}
+                    @if ($route === 'admin.tickets.index' && $openTickets)
+                        <span class="ml-auto rounded-full bg-rose-500 px-2 py-0.5 text-[0.65rem] font-extrabold text-white" aria-label="{{ $openTickets }} keluhan baru">{{ $openTickets }}</span>
+                    @endif
                 </a>
             @endforeach
         </nav>

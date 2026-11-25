@@ -120,8 +120,8 @@
                     <a href="{{ route('game.show', $order->game) }}" class="btn btn-neon w-full sm:w-auto">Top up lagi</a>
                 @endif
 
-                @if (in_array($order->status, ['failed', 'processing'], true) || ($order->status === 'paid' && ! $site->auto()))
-                    <a href="{{ $site->waLink('Halo, saya butuh bantuan untuk pesanan '.$order->invoice_no) }}" target="_blank" rel="noopener" class="btn btn-ghost w-full sm:w-auto">
+                @if ($order->paid_at)
+                    <a href="#bantuan" class="btn btn-ghost w-full sm:w-auto">
                         <x-icon name="chat" class="h-4 w-4" /> Hubungi kami
                     </a>
                 @endif
@@ -187,10 +187,63 @@
         </dl>
     </div>
 
-    <p class="mt-6 text-center text-sm text-slate-400">
-        Butuh bantuan?
-        <a href="{{ $site->waLink('Halo, saya butuh bantuan untuk pesanan '.$order->invoice_no) }}" target="_blank" rel="noopener" class="font-bold text-violet-300 hover:text-violet-200">Hubungi kami via WhatsApp</a>
-    </p>
+    @if ($order->paid_at)
+        @php $tickets = $order->tickets; @endphp
+        <section id="bantuan" class="glass mt-6 scroll-mt-24 p-6">
+            <h2 class="font-display text-lg font-bold text-white">Ada masalah dengan pesananmu?</h2>
+            <p class="mt-1 text-sm text-slate-400">Misalnya item belum masuk, salah akun, atau ingin refund. Ceritakan di sini, admin akan menghubungi lewat WhatsApp ke nomor yang kamu isi saat membeli.</p>
+
+            @if (session('ticket_ok'))
+                <p class="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{{ session('ticket_ok') }}</p>
+            @endif
+            @if (session('ticket_error'))
+                <p class="mt-4 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">{{ session('ticket_error') }}</p>
+            @endif
+
+            @if ($tickets->count())
+                <ul class="mt-4 space-y-3">
+                    @foreach ($tickets as $t)
+                        <li class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-bold text-white">{{ $t->categoryLabel() }}</span>
+                                <span class="text-xs font-bold {{ $t->status === 'open' ? 'text-amber-300' : ($t->status === 'replied' ? 'text-sky-300' : 'text-emerald-300') }}">{{ $t->statusLabel() }}</span>
+                            </div>
+                            <p class="mt-1.5 whitespace-pre-line text-slate-300">{{ $t->message }}</p>
+                            @if ($t->admin_reply)
+                                <div class="mt-3 rounded-xl border border-violet-400/25 bg-violet-500/10 p-3">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-violet-300">Balasan admin</p>
+                                    <p class="mt-1 whitespace-pre-line text-slate-100">{{ $t->admin_reply }}</p>
+                                </div>
+                            @endif
+                            <p class="mt-2 text-xs text-slate-500">{{ $t->created_at->translatedFormat('d M Y, H:i') }}</p>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            @if ($order->status !== 'refunded')
+                <form method="POST" action="{{ route('ticket.store', $order->invoice_no) }}" class="mt-5 space-y-4">
+                    @csrf
+                    <div>
+                        <label for="t-category" class="label">JENIS MASALAH</label>
+                        <select id="t-category" name="category" class="input" required>
+                            <option value="">Pilih…</option>
+                            @foreach (\App\Models\Ticket::CATEGORIES as $value => $label)
+                                <option value="{{ $value }}" @selected(old('category') === $value)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        @error('category') <p class="mt-1 text-sm text-rose-300">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="t-message" class="label">CERITAKAN MASALAHNYA</label>
+                        <textarea id="t-message" name="message" rows="3" maxlength="1000" class="input" placeholder="Contoh: Diamond belum masuk padahal pembayaran sudah berhasil." required>{{ old('message') }}</textarea>
+                        @error('message') <p class="mt-1 text-sm text-rose-300">{{ $message }}</p> @enderror
+                    </div>
+                    <button class="btn btn-neon w-full sm:w-auto">Kirim keluhan</button>
+                </form>
+            @endif
+        </section>
+    @endif
 </div>
 @endsection
 

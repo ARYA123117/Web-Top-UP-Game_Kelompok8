@@ -34,6 +34,10 @@ Route::post('/invoice/{invoice}/pay', [InvoiceController::class, 'pay'])
     ->middleware('throttle:15,1')
     ->name('invoice.pay');
 
+Route::post('/invoice/{invoice}/keluhan', [\App\Http\Controllers\TicketController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('ticket.store');
+
 Route::get('/cek-pesanan', [TrackController::class, 'index'])->name('track');
 Route::post('/cek-pesanan', [TrackController::class, 'search'])
     ->middleware('throttle:20,1')
@@ -77,6 +81,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('products', [Admin\ProductController::class, 'store'])->name('products.store');
         Route::delete('products/{product}', [Admin\ProductController::class, 'destroy'])->name('products.destroy');
         Route::patch('products/{product}', [Admin\ProductController::class, 'update'])->name('products.update');
+
+        Route::get('keluhan', [Admin\TicketController::class, 'index'])->name('tickets.index');
+        Route::get('keluhan/{ticket}', [Admin\TicketController::class, 'show'])->name('tickets.show');
+        Route::post('keluhan/{ticket}/balas', [Admin\TicketController::class, 'reply'])->name('tickets.reply');
+        Route::post('keluhan/{ticket}/selesai', [Admin\TicketController::class, 'resolve'])->name('tickets.resolve');
 
         Route::get('hero', [Admin\HeroSlideController::class, 'index'])->name('hero.index');
         Route::post('hero', [Admin\HeroSlideController::class, 'store'])->name('hero.store');

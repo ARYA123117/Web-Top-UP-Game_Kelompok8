@@ -64,6 +64,22 @@
     </div>
 
     <div class="space-y-6">
+        @php $orderTickets = $order->tickets; @endphp
+        @if ($orderTickets->count())
+            <div class="glass p-6">
+                <h2 class="font-display text-base font-bold text-white">Keluhan pelanggan</h2>
+                <ul class="mt-3 space-y-2">
+                    @foreach ($orderTickets as $t)
+                        <li>
+                            <a href="{{ route('admin.tickets.show', $t) }}" class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm transition hover:bg-white/[0.08]">
+                                <span class="min-w-0 truncate text-slate-200">{{ $t->categoryLabel() }} &middot; <span class="text-slate-400">{{ \Illuminate\Support\Str::limit($t->message, 40) }}</span></span>
+                                <span class="shrink-0 text-xs font-bold {{ $t->status === 'open' ? 'text-amber-300' : ($t->status === 'replied' ? 'text-sky-300' : 'text-emerald-300') }}">{{ $t->statusLabel() }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <div class="glass p-6">
             <h2 class="font-display text-base font-bold text-white">Tindakan</h2>
 
@@ -120,14 +136,15 @@
                     </form>
                 @endif
 
-                @if ($order->status === 'failed')
-                    <form method="POST" action="{{ route('admin.orders.refunded', $order) }}" onsubmit="return confirm('Tandai pesanan ini sudah direfund? Pastikan refund sudah dilakukan di Midtrans.')">
-                        @csrf
-                        <button class="btn btn-danger w-full">Tandai sudah direfund</button>
-                    </form>
-                @endif
-
                 @endunless
+
+                @if (in_array($order->status, ['failed', 'paid', 'processing', 'success'], true))
+                    <form method="POST" action="{{ route('admin.orders.refunded', $order) }}" onsubmit="return confirm('Refund pesanan ini? Pesanan dikeluarkan dari omzet. Jangan lupa kembalikan dana di dashboard Midtrans.')">
+                        @csrf
+                        <button class="btn btn-danger w-full">Refund ke pelanggan</button>
+                    </form>
+                    <p class="text-xs text-slate-500">Setelah direfund, pesanan tidak dihitung sebagai omzet/laba. Pengembalian dana di Midtrans dilakukan lewat dashboard Midtrans.</p>
+                @endif
 
                 <a href="https://wa.me/{{ $order->contact_whatsapp }}" target="_blank" rel="noopener" class="btn btn-ghost w-full">
                     <x-icon name="chat" class="h-4 w-4" /> Chat pelanggan

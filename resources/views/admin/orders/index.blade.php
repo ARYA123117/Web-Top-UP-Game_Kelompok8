@@ -5,7 +5,7 @@
 
 @section('content')
 @php
-    $filters = ['' => 'Semua', 'pending_payment' => 'Menunggu bayar', 'paid' => 'Dibayar', 'processing' => 'Diproses', 'success' => 'Berhasil', 'failed' => 'Gagal', 'needs_refund' => 'Perlu refund', 'expired' => 'Kedaluwarsa'];
+    $filters = ['' => 'Semua', 'pending_payment' => 'Menunggu bayar', 'paid' => 'Dibayar', 'processing' => 'Diproses', 'success' => 'Berhasil', 'failed' => 'Gagal', 'needs_refund' => 'Perlu refund', 'refunded' => 'Direfund', 'expired' => 'Kedaluwarsa'];
 @endphp
 
 <form method="GET" class="glass flex flex-col gap-3 p-4 lg:flex-row lg:items-center">

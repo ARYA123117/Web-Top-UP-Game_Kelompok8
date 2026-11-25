@@ -7,8 +7,14 @@
 @php $max = max(1, $days->max('total')); @endphp
 
 {{-- Perlu perhatian --}}
-@if ($attention['needs_refund'] || $attention['paid_stuck'] || $attention['processing'])
-    <div class="mb-6 grid gap-3 sm:grid-cols-3">
+@if ($attention['tickets'] || $attention['needs_refund'] || $attention['paid_stuck'] || $attention['processing'])
+    <div class="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        @if ($attention['tickets'])
+            <a href="{{ route('admin.tickets.index') }}" class="flex items-center gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 transition hover:bg-amber-500/15">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300"><x-icon name="chat" class="h-5 w-5" /></span>
+                <span><span class="block text-xl font-extrabold text-white">{{ $attention['tickets'] }}</span><span class="text-sm text-amber-200">Keluhan baru</span></span>
+            </a>
+        @endif
         @if ($attention['needs_refund'])
             <a href="{{ route('admin.orders.index', ['status' => 'needs_refund']) }}" class="flex items-center gap-3 rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 transition hover:bg-rose-500/15">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300"><x-icon name="wallet" class="h-5 w-5" /></span>

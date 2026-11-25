@@ -34,6 +34,9 @@ return [
     | auto   : bayar otomatis via Midtrans + kirim item otomatis via Digiflazz.
     */
     'mode' => env('SUKI_MODE', 'manual'),
+    // Mode semi: true = setelah dibayar, pengiriman item DISIMULASIKAN (pesanan langsung berstatus berhasil),
+    // seperti toko sungguhan. Cocok untuk demo. false = admin menandai selesai secara manual.
+    'demo_delivery' => (bool) env('SUKI_DEMO_DELIVERY', true),
     'manual_expiry_hours' => (int) env('SUKI_MANUAL_EXPIRY_HOURS', 24),
 
     /*

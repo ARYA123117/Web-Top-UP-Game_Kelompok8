@@ -88,19 +88,30 @@ class OrderController extends Controller
         return back()->with('success', 'Status diperbarui. Balasan Midtrans: '.($orders->lastNote ?: '-'));
     }
 
-    public function refunded(Order $order)
+    /**
+     * Refund: uang dikembalikan ke pelanggan. Status jadi REFUNDED sehingga pesanan TIDAK lagi dihitung
+     * sebagai omzet/laba di dashboard (omzet hanya menghitung pesanan dibayar/diproses/berhasil).
+     * Pengembalian dana di sisi Midtrans dilakukan admin lewat dashboard Midtrans.
+     */
+    public function refunded(Request $request, Order $order)
     {
-        if ($order->status !== Order::FAILED) {
-            return back()->with('error', 'Hanya pesanan Gagal yang bisa ditandai refund.');
+        if (! in_array($order->status, [Order::FAILED, Order::PAID, Order::PROCESSING, Order::SUCCESS], true)) {
+            return back()->with('error', 'Hanya pesanan yang sudah dibayar yang bisa direfund.');
         }
 
         $order->update([
             'status' => Order::REFUNDED,
             'needs_refund' => false,
-            'admin_note' => trim($order->admin_note."\nDitandai sudah direfund oleh admin pada ".now()->translatedFormat('d M Y H:i')),
+            'admin_note' => trim($order->admin_note."\nDirefund oleh admin pada ".now()->translatedFormat('d M Y H:i')),
         ]);
 
-        return back()->with('success', 'Pesanan ditandai sudah direfund. Pastikan refund sudah kamu lakukan di dashboard Midtrans.');
+        // Keluhan terkait otomatis selesai
+        $order->tickets()->whereIn('status', [\App\Models\Ticket::OPEN, \App\Models\Ticket::REPLIED])->update([
+            'status' => \App\Models\Ticket::RESOLVED,
+            'resolved_at' => now(),
+        ]);
+
+        return back()->with('success', 'Pesanan direfund dan dikeluarkan dari omzet. Lakukan juga pengembalian dana di dashboard Midtrans.');
     }
 
     /** Mode manual: admin menandai pesanan dibayar / selesai / dibatalkan. */
