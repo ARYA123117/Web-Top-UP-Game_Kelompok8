@@ -45,7 +45,9 @@
             </div>
         </div>
         <p class="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs leading-relaxed text-slate-400">
-            Margin berlaku saat <span class="font-bold text-slate-200">Sinkron Digiflazz</span> di menu Produk.
+            @if ($site->auto())
+                Margin berlaku saat <span class="font-bold text-slate-200">Sinkron Digiflazz</span> di menu Produk.
+            @endif
             Biaya Midtrans per transaksi dipotong dari uang yang kamu terima, jadi pastikan margin cukup menutupinya.
         </p>
     </section>

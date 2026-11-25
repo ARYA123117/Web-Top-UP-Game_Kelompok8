@@ -4,7 +4,9 @@
 @section('heading', 'Game')
 
 @section('actions')
-    <a href="{{ route('admin.games.import') }}" class="btn btn-ghost btn-sm">Impor dari Digiflazz</a>
+    @if ($site->auto())
+        <a href="{{ route('admin.games.import') }}" class="btn btn-ghost btn-sm">Impor dari Digiflazz</a>
+    @endif
     <a href="{{ route('admin.games.create') }}" class="btn btn-neon btn-sm">+ Tambah game</a>
 @endsection
 
@@ -36,7 +38,9 @@
                 </div>
 
                 <dl class="mt-4 space-y-1.5 text-xs text-slate-400">
-                    <div class="flex justify-between gap-3"><dt>Brand supplier</dt><dd class="truncate font-mono text-slate-200">{{ $game->supplier_brand ?: '—' }}</dd></div>
+                    @if ($site->auto())
+                        <div class="flex justify-between gap-3"><dt>Brand supplier</dt><dd class="truncate font-mono text-slate-200">{{ $game->supplier_brand ?: '—' }}</dd></div>
+                    @endif
                     <div class="flex justify-between gap-3"><dt>Format nomor tujuan</dt><dd class="font-mono text-slate-200">{{ $game->customer_no_format }}</dd></div>
                 </dl>
 

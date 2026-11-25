@@ -25,7 +25,7 @@
                     ['Produk', $order->product_name.' ('.$order->sku.')'],
                     ['ID akun', $order->account_id.($order->zone_id ? ' / '.$order->zone_id : '')],
                     ['Nickname', $order->nickname ?: '—'],
-                    ['Nomor tujuan ke supplier', $order->customer_no],
+                    ...($site->auto() ? [['Nomor tujuan ke supplier', $order->customer_no]] : []),
                     ['WhatsApp', $order->contact_whatsapp],
                     ['Email', $order->contact_email ?: '—'],
                     ['Metode bayar', $order->payment_type ?: '—'],
@@ -42,15 +42,17 @@
         </div>
 
         <div class="glass p-6">
-            <h2 class="font-display text-base font-bold text-white">Supplier (Digiflazz)</h2>
+            <h2 class="font-display text-base font-bold text-white">{{ $site->auto() ? 'Supplier (Digiflazz)' : 'Waktu pesanan' }}</h2>
             <dl class="mt-4 divide-y divide-white/[0.07] text-sm">
                 @foreach ([
-                    ['Ref ID', $order->supplier_ref_id ?: '—'],
-                    ['Percobaan', $order->supplier_attempts],
-                    ['Status supplier', $order->supplier_status ?: '—'],
-                    ['Kode respons (RC)', $order->supplier_rc ?: '—'],
-                    ['Pesan', $order->supplier_message ?: '—'],
-                    ['SN', $order->supplier_sn ?: '—'],
+                    ...($site->auto() ? [
+                        ['Ref ID', $order->supplier_ref_id ?: '—'],
+                        ['Percobaan', $order->supplier_attempts],
+                        ['Status supplier', $order->supplier_status ?: '—'],
+                        ['Kode respons (RC)', $order->supplier_rc ?: '—'],
+                        ['Pesan', $order->supplier_message ?: '—'],
+                        ['SN', $order->supplier_sn ?: '—'],
+                    ] : []),
                     ['Dibayar', $order->paid_at?->translatedFormat('d M Y, H:i') ?: '—'],
                     ['Selesai', $order->completed_at?->translatedFormat('d M Y, H:i') ?: '—'],
                 ] as [$label, $value])

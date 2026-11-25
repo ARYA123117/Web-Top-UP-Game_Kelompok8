@@ -4,10 +4,12 @@
 @section('heading', 'Produk')
 
 @section('actions')
+    @if ($site->auto())
     <form method="POST" action="{{ route('admin.products.sync') }}" onsubmit="this.querySelector('button').disabled = true; this.querySelector('span').textContent = 'Menyinkronkan…';">
         @csrf
         <button class="btn btn-neon btn-sm"><x-icon name="refresh" class="h-4 w-4" /> <span>Sinkron Digiflazz</span></button>
     </form>
+    @endif
 @endsection
 
 @section('content')
@@ -21,8 +23,12 @@
 </div>
 
 <p class="mt-4 text-sm text-slate-400">
-    Harga jual otomatis dihitung dari harga modal + margin (atur di <a href="{{ route('admin.settings.edit') }}" class="font-bold text-violet-300 hover:text-violet-200">Pengaturan</a>).
-    Jika kamu mengubah harga jual manual, harga itu <span class="font-bold text-slate-200">dikunci</span> dan tidak ditimpa saat sinkron.
+    @if ($site->auto())
+        Harga jual otomatis dihitung dari harga modal + margin (atur di <a href="{{ route('admin.settings.edit') }}" class="font-bold text-violet-300 hover:text-violet-200">Pengaturan</a>).
+        Jika kamu mengubah harga jual manual, harga itu <span class="font-bold text-slate-200">dikunci</span> dan tidak ditimpa saat sinkron.
+    @else
+        Atur nominal, harga jual, dan status aktif tiap produk. Produk baru bisa ditambahkan lewat form di bawah.
+    @endif
 </p>
 
 @if ($gameId)
@@ -30,7 +36,7 @@
         @csrf
         <input type="hidden" name="game_id" value="{{ $gameId }}">
         <h2 class="font-display text-base font-bold text-white">Tambah produk manual</h2>
-        <p class="mt-1 text-xs text-slate-400">Untuk mode tanpa Digiflazz: isi sendiri nominal dan harga jualnya.</p>
+        <p class="mt-1 text-xs text-slate-400">Isi sendiri nama nominal dan harga jualnya.</p>
 
         <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end">
             <div>
@@ -68,7 +74,7 @@
             <div class="min-w-0">
                 <p class="truncate font-semibold text-white">{{ $product->name }}</p>
                 <p class="truncate font-mono text-xs text-slate-500">{{ $product->sku }}
-                    @unless ($product->supplier_available) <span class="font-sans font-bold text-rose-300">· tidak tersedia di supplier</span> @endunless
+                    @if ($site->auto() && ! $product->supplier_available) <span class="font-sans font-bold text-rose-300">· tidak tersedia di supplier</span> @endif
                 </p>
             </div>
 
@@ -97,7 +103,11 @@
         </form>
     @empty
         <div class="px-5 py-16 text-center text-sm text-slate-500">
-            Belum ada produk untuk game ini. Pastikan "Brand di Digiflazz" sudah diisi pada game, lalu klik <span class="font-bold text-slate-300">Sinkron Digiflazz</span>.
+            @if ($site->auto())
+                Belum ada produk untuk game ini. Pastikan "Brand di Digiflazz" sudah diisi pada game, lalu klik <span class="font-bold text-slate-300">Sinkron Digiflazz</span>.
+            @else
+                Belum ada produk untuk game ini. Tambahkan lewat form "Tambah produk manual" di atas.
+            @endif
         </div>
     @endforelse
 </div>

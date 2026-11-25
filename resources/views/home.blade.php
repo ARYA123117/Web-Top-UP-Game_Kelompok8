@@ -128,7 +128,7 @@
         <div class="glass mt-10 px-6 py-16 text-center">
             <x-icon name="gamepad" class="mx-auto h-12 w-12 text-slate-500" />
             <p class="mt-4 font-display text-lg font-bold text-white">Belum ada game yang tersedia</p>
-            <p class="mt-1 text-sm text-slate-400">Admin: sinkronkan produk dari Digiflazz lewat Admin &rsaquo; Produk.</p>
+            <p class="mt-1 text-sm text-slate-400">{{ $site->auto() ? 'Admin: sinkronkan produk dari Digiflazz lewat Admin › Produk.' : 'Admin: tambahkan game lewat Admin › Game.' }}</p>
         </div>
     @else
         <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
@@ -212,7 +212,7 @@
 
     <div class="mt-10 space-y-3">
         @foreach ([
-            ['Berapa lama top up diproses?', 'Biasanya hitungan detik hingga beberapa menit setelah pembayaran terkonfirmasi. Jika supplier sedang padat, statusnya akan tampil “Sedang Diproses” dan diperbarui otomatis di halaman invoice.'],
+            ['Berapa lama top up diproses?', 'Biasanya hitungan detik hingga beberapa menit setelah pembayaran terkonfirmasi.'.($site->auto() ? ' Jika supplier sedang padat, statusnya akan tampil “Sedang Diproses” dan diperbarui otomatis di halaman invoice.' : ' Statusnya diperbarui otomatis di halaman invoice.')],
             ['Apakah harus membuat akun?', 'Tidak perlu. Cukup masukkan ID game dan nomor WhatsApp. Simpan nomor invoice untuk mengecek pesananmu kapan saja.'],
             ['Saya salah memasukkan ID, bagaimana?', 'Item yang sudah terkirim ke ID tujuan tidak bisa ditarik kembali. Selalu periksa ID dan Zone/Server sebelum membayar. Jika masih ragu, hubungi kami sebelum membayar.'],
             ['Pembayaran sudah berhasil tapi item belum masuk?', 'Buka menu Cek Pesanan dan masukkan nomor invoice. Jika status gagal, kami akan mengembalikan dana. Kamu juga bisa menghubungi kami via WhatsApp dengan menyertakan nomor invoice.'],

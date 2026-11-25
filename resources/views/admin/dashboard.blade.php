@@ -53,6 +53,13 @@
         <p class="mt-2 font-display text-2xl font-extrabold text-white">@rp($stats['revenue_month'])</p>
         <p class="mt-1 text-xs text-emerald-300">Laba @rp($stats['profit_month']) &middot; {{ $stats['success_month'] }} transaksi</p>
     </div>
+    @unless ($site->auto())
+    <div class="glass p-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Direfund bulan ini</p>
+        <p class="mt-2 font-display text-2xl font-extrabold text-white">@rp($stats['refund_month'])</p>
+        <p class="mt-1 text-xs text-rose-300">{{ $stats['refund_month_count'] }} pesanan &middot; tidak dihitung di omzet</p>
+    </div>
+    @else
     <div class="glass p-5">
         <div class="flex items-center justify-between">
             <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Digiflazz</p>
@@ -61,6 +68,7 @@
         <p id="balance-value" class="mt-2 font-display text-2xl font-extrabold text-white">…</p>
         <p id="balance-note" class="mt-1 text-xs text-slate-400">Saldo deposit supplier</p>
     </div>
+    @endunless
 </div>
 
 <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_1.4fr]">
@@ -105,6 +113,7 @@
 </div>
 @endsection
 
+@if ($site->auto())
 @push('scripts')
 <script>
     (() => {
@@ -132,3 +141,4 @@
     })();
 </script>
 @endpush
+@endif

@@ -92,10 +92,10 @@
         </div>
     </section>
 
-    {{-- Form akun & supplier --}}
+    {{-- Form akun --}}
     <section class="glass p-6">
-        <h2 class="font-display text-base font-bold text-white">Form akun & supplier</h2>
-        <p class="mt-1 text-sm text-slate-400">Pastikan format nomor tujuan sesuai dokumentasi produk di Digiflazz.</p>
+        <h2 class="font-display text-base font-bold text-white">{{ $site->auto() ? 'Form akun & supplier' : 'Form akun pembeli' }}</h2>
+        <p class="mt-1 text-sm text-slate-400">{{ $site->auto() ? 'Pastikan format nomor tujuan sesuai dokumentasi produk di Digiflazz.' : 'Kolom yang harus diisi pembeli saat memesan, dan kode untuk Cek ID.' }}</p>
 
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
@@ -115,11 +115,13 @@
                 <input id="customer_no_format" name="customer_no_format" value="{{ old('customer_no_format', $game->customer_no_format) }}" class="input font-mono" placeholder="{id}{zone}" required>
                 <p class="mt-1.5 text-xs text-slate-500">Gunakan <code>{id}</code> dan <code>{zone}</code>. Contoh: <code>{id}{zone}</code></p>
             </div>
+            @if ($site->auto())
             <div>
                 <label for="supplier_brand" class="label">BRAND DI DIGIFLAZZ</label>
                 <input id="supplier_brand" name="supplier_brand" value="{{ old('supplier_brand', $game->supplier_brand) }}" class="input font-mono" placeholder="MOBILE LEGENDS">
                 <p class="mt-1.5 text-xs text-slate-500">Dipakai untuk sinkron produk. Harus sama dengan kolom brand di daftar harga.</p>
             </div>
+            @endif
             <div>
                 <label for="nick_code" class="label">KODE CEK NICKNAME</label>
                 <input id="nick_code" name="nick_code" value="{{ old('nick_code', $game->nick_code) }}" class="input font-mono" placeholder="ml">

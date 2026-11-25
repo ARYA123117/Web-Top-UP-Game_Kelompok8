@@ -23,6 +23,8 @@ class DashboardController extends Controller
             'orders_today' => Order::query()->whereDate('created_at', today())->count(),
             'revenue_month' => (int) $success()->whereYear('paid_at', now()->year)->whereMonth('paid_at', now()->month)->sum('total'),
             'profit_month' => (int) $success()->whereYear('paid_at', now()->year)->whereMonth('paid_at', now()->month)->sum(DB::raw('total - cost_price')),
+            'refund_month' => (int) Order::query()->where('status', Order::REFUNDED)->whereYear('updated_at', now()->year)->whereMonth('updated_at', now()->month)->sum('total'),
+            'refund_month_count' => Order::query()->where('status', Order::REFUNDED)->whereYear('updated_at', now()->year)->whereMonth('updated_at', now()->month)->count(),
             'success_month' => $success()->whereYear('paid_at', now()->year)->whereMonth('paid_at', now()->month)->count(),
         ];
 
