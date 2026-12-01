@@ -1,0 +1,63 @@
+{
+  "_jsx-runtime-O0ULxr_i.js": {
+    "file": "assets/jsx-runtime-O0ULxr_i.js",
+    "name": "jsx-runtime"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BOeXJmCP.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/antigravity.js": {
+    "file": "assets/antigravity-BaArFSke.js",
+    "name": "antigravity",
+    "src": "resources/js/antigravity.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CazSdPAe.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/antigravity.js",
+      "resources/js/particles.js",
+      "resources/js/order-folder.jsx",
+      "resources/js/team-credit.jsx"
+    ]
+  },
+  "resources/js/order-folder.jsx": {
+    "file": "assets/order-folder-DJNodub6.js",
+    "name": "order-folder",
+    "src": "resources/js/order-folder.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-O0ULxr_i.js"
+    ],
+    "css": [
+      "assets/order-folder-dXN97MC9.css"
+    ]
+  },
+  "resources/js/particles.js": {
+    "file": "assets/particles-B6V2OqRc.js",
+    "name": "particles",
+    "src": "resources/js/particles.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/team-credit.jsx": {
+    "file": "assets/team-credit-DUSumUV4.js",
+    "name": "team-credit",
+    "src": "resources/js/team-credit.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-O0ULxr_i.js"
+    ],
+    "css": [
+      "assets/team-credit-CC-bwaKV.css"
+    ]
+  }
+}
