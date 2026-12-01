@@ -17,17 +17,9 @@
     <div class="glass p-5"><p class="label">PENDAPATAN (TANPA REFUND)</p><p class="font-display text-3xl font-extrabold text-white">Rp{{ number_format($total, 0, ',', '.') }}</p></div>
 </div>
 
-<form method="GET" action="{{ route('admin.report.download') }}" class="glass mt-5 flex flex-wrap items-end gap-3 p-5">
+<form method="GET" action="{{ route('admin.report.download') }}" class="glass mt-5 flex flex-wrap items-center gap-3 p-5">
     <input type="hidden" name="from" value="{{ $from }}"><input type="hidden" name="to" value="{{ $to }}">
-    <div>
-        <label for="sep" class="label">PEMISAH KOLOM CSV</label>
-        <select id="sep" name="sep" class="input !w-72">
-            <option value="semicolon">Titik koma ( ; ) - Excel bahasa Indonesia</option>
-            <option value="comma">Koma ( , ) - Google Sheets / Excel bahasa Inggris</option>
-        </select>
-    </div>
-    <button class="btn btn-neon" @disabled($count === 0)>Unduh CSV ({{ $count }} baris)</button>
-    <button name="format" value="xls" class="btn btn-ghost" @disabled($count === 0)>Unduh Excel (.xls, kolom otomatis lebar)</button>
+    <button class="btn btn-neon" @disabled($count === 0)>Unduh laporan Excel ({{ $count }} baris)</button>
     <p class="w-full text-xs text-slate-500">Kolom: Tanggal, Jenis Game, Jenis Transaksi (metode bayar), Keterangan Top Up (paket, ID, nominal, invoice, status).</p>
 </form>
 

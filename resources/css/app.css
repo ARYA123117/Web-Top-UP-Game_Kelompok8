@@ -236,3 +236,21 @@
         scroll-behavior: auto !important;
     }
 }
+
+
+/* Kartu hero interaktif */
+.hero-card { transition: transform 0.25s ease-out; will-change: transform; }
+.hero-glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 1;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.16), transparent 45%); }
+.hero-card:hover .hero-glare { opacity: 1; }
+.hero-arrow { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; translate: 0 -50%;
+  border-radius: 9999px; background: rgb(10 6 24 / 0.55); border: 1px solid rgb(255 255 255 / 0.15); color: #fff; opacity: 0;
+  backdrop-filter: blur(6px); transition: opacity 0.2s, background 0.2s, scale 0.2s; cursor: pointer; }
+.hero-card:hover .hero-arrow, .hero-arrow:focus-visible { opacity: 1; }
+.hero-arrow:hover { background: rgb(124 58 237 / 0.75); scale: 1.08; }
+@media (hover: none) { .hero-arrow { opacity: 0.85; width: 2.1rem; height: 2.1rem; } }
+.hero-dots { position: absolute; right: 1rem; bottom: 0.9rem; z-index: 2; display: flex; gap: 0.4rem; }
+.hero-dot { height: 0.4rem; width: 0.4rem; padding: 0; border: 0; border-radius: 9999px; background: rgb(255 255 255 / 0.45); cursor: pointer; transition: width 0.3s, background 0.3s; }
+.hero-dot[aria-current='true'] { width: 1.5rem; background: #fff; }
+.hero-pill { transition: transform 0.2s, border-color 0.2s; }
+.hero-pill:hover { transform: translateY(-3px); border-color: rgb(167 139 250 / 0.5); }

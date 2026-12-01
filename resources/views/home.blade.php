@@ -44,10 +44,10 @@
         </div>
 
         {{-- Ilustrasi dekoratif --}}
-        <div class="relative mx-auto w-full max-w-[46rem] lg:h-[31rem]" aria-hidden="true">
-            <div class="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-violet-600/30 via-fuchsia-600/18 to-cyan-500/22 blur-3xl"></div>
+        <div class="relative mx-auto w-full max-w-[46rem] lg:h-[32.5rem]">
+            <div class="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-violet-600/30 via-fuchsia-600/18 to-cyan-500/22 blur-3xl" aria-hidden="true"></div>
 
-            <div class="glass relative aspect-video w-full animate-float overflow-hidden rounded-[1.5rem] lg:absolute lg:left-2 lg:right-2 lg:top-8 lg:w-auto lg:rounded-[2rem] shadow-[0_30px_80px_-30px_rgb(168_85_247/0.4)]">
+            <div data-hero-tilt class="hero-card glass relative aspect-video w-full overflow-hidden rounded-[1.5rem] shadow-[0_30px_80px_-30px_rgb(168_85_247/0.4)] lg:absolute lg:left-2 lg:right-2 lg:top-8 lg:w-auto lg:rounded-[2rem]">
                 @if ($hero->count())
                     <div id="hero-slides" data-interval="{{ $heroInterval }}" class="absolute inset-0">
                         @foreach ($hero as $i => $slide)
@@ -66,6 +66,16 @@
                             </div>
                         @endforeach
                     </div>
+                    @if ($hero->count() > 1)
+                        <button type="button" class="hero-arrow left-3" data-hero-prev aria-label="Slide sebelumnya"><x-icon name="arrow-right" class="h-4 w-4 rotate-180" /></button>
+                        <button type="button" class="hero-arrow right-3" data-hero-next aria-label="Slide berikutnya"><x-icon name="arrow-right" class="h-4 w-4" /></button>
+                        <div class="hero-dots" role="tablist" aria-label="Pilih slide">
+                            @foreach ($hero as $i => $slide)
+                                <button type="button" class="hero-dot" data-hero-dot="{{ $i }}" role="tab" aria-label="Slide {{ $i + 1 }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}"></button>
+                            @endforeach
+                        </div>
+                    @endif
+                    <span class="hero-glare" aria-hidden="true"></span>
                 @else
                     <div class="flex h-full items-center justify-center">
                         <div class="flex h-28 w-28 items-center justify-center rounded-[1.75rem] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 shadow-[0_20px_50px_-10px_rgb(168_85_247/0.9)]">
@@ -75,17 +85,13 @@
                 @endif
             </div>
 
-            <div class="glass absolute -left-2 top-4 hidden lg:flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-2s]">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/20 text-amber-300"><x-icon name="bolt" class="h-4 w-4" /></span>
-                Otomatis
-            </div>
-            <div class="glass absolute -right-2 top-40 hidden lg:flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-4s]">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/20 text-emerald-300"><x-icon name="shield" class="h-4 w-4" /></span>
-                Aman
-            </div>
-            <div class="glass absolute bottom-6 left-6 hidden lg:flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-1s]">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400/20 text-cyan-300"><x-icon name="clock" class="h-4 w-4" /></span>
-                24 Jam
+            <div class="relative mt-3 grid grid-cols-3 gap-2 lg:absolute lg:inset-x-2 lg:bottom-0 lg:mt-0 lg:gap-3">
+                @foreach ([['bolt', 'Otomatis', 'Diproses cepat', 'text-amber-300 bg-amber-400/15'], ['shield', 'Aman', 'Dibayar via Midtrans', 'text-emerald-300 bg-emerald-400/15'], ['clock', '24 Jam', 'Buka setiap hari', 'text-cyan-300 bg-cyan-400/15']] as [$ic, $t, $d, $cls])
+                    <div class="hero-pill glass flex items-center justify-center gap-2.5 px-2 py-2.5 sm:justify-start sm:px-3">
+                        <span class="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:flex {{ $cls }}"><x-icon name="{{ $ic }}" class="h-4 w-4" /></span>
+                        <span class="min-w-0 leading-tight"><span class="block truncate text-sm font-bold text-white">{{ $t }}</span><span class="hidden truncate text-[0.7rem] text-slate-400 sm:block">{{ $d }}</span></span>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
@@ -268,17 +274,60 @@
 @push('scripts')
 <script>
 (function () {
+    var card = document.querySelector('[data-hero-tilt]');
+    if (!card) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Efek miring + kilau mengikuti kursor
+    if (fine && !reduce) {
+        card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            card.style.transform = 'perspective(1100px) rotateX(' + ((0.5 - y) * 7).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 9).toFixed(2) + 'deg) scale(1.015)';
+            card.style.setProperty('--gx', (x * 100) + '%');
+            card.style.setProperty('--gy', (y * 100) + '%');
+        });
+        card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    }
+
+    // Slider
     var box = document.getElementById('hero-slides');
     if (!box) return;
     var slides = box.querySelectorAll('.hero-slide');
     if (slides.length < 2) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var i = 0, ms = (parseInt(box.dataset.interval, 10) || 4) * 1000;
-    setInterval(function () {
+    var dots = card.querySelectorAll('[data-hero-dot]');
+    var i = 0, ms = (parseInt(box.dataset.interval, 10) || 4) * 1000, timer = null, hover = false;
+
+    function show(n) {
         slides[i].classList.replace('opacity-100', 'opacity-0');
-        i = (i + 1) % slides.length;
+        i = (n + slides.length) % slides.length;
         slides[i].classList.replace('opacity-0', 'opacity-100');
-    }, ms);
+        dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    }
+    function play() {
+        stop();
+        if (reduce || hover) return;
+        timer = setInterval(function () { show(i + 1); }, ms);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    var prev = card.querySelector('[data-hero-prev]'), next = card.querySelector('[data-hero-next]');
+    if (prev) prev.addEventListener('click', function () { show(i - 1); play(); });
+    if (next) next.addEventListener('click', function () { show(i + 1); play(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(parseInt(d.dataset.heroDot, 10)); play(); }); });
+    card.addEventListener('mouseenter', function () { hover = true; stop(); });
+    card.addEventListener('mouseleave', function () { hover = false; play(); });
+
+    // Geser (swipe) di layar sentuh
+    var sx = null;
+    card.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    card.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); }
+    });
+    play();
 })();
 </script>
 @endpush
