@@ -5,6 +5,9 @@
 
 @section('content')
 <div class="relative">
+    {{-- Latar partikel (resources/js/particles.js) --}}
+    <div data-particles="game" class="pointer-events-none fixed inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+
     {{-- Latar banner dari warna game --}}
     <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem] overflow-hidden" aria-hidden="true">
         <div class="absolute inset-0 opacity-40 blur-3xl" style="background: radial-gradient(60% 80% at 20% 0%, {{ $game->color_from }}, transparent), radial-gradient(60% 80% at 85% 10%, {{ $game->color_to }}, transparent);"></div>

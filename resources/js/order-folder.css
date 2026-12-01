@@ -1,0 +1,29 @@
+.of-wrap{position:relative;display:flex;justify-content:center;width:100%}
+.of-wrap::before{content:"";position:absolute;left:50%;top:55%;width:36rem;max-width:90%;height:18rem;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(168,85,247,.1),rgba(34,211,238,.03) 60%,transparent);filter:blur(30px);pointer-events:none;transition:opacity .4s;opacity:.7}
+.of-wrap:hover::before{opacity:1}
+.of-wrap .folder-root{filter:drop-shadow(0 0 6px rgba(168,85,247,.15));transition:filter .3s}
+.of-wrap .folder-root:hover{filter:drop-shadow(0 0 9px rgba(217,70,239,.25))}
+.of-card{--c:#a855f7;position:relative;display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:12px 11px;gap:7px;text-align:left;color:#fff;border-radius:10px;overflow:hidden;
+ background:linear-gradient(160deg,#1b0f35 0%,#0d0720 100%);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);
+ box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 12%,transparent);transition:box-shadow .25s,border-color .25s,transform .25s}
+.of-card:hover{border-color:var(--c);box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent),0 0 12px color-mix(in srgb,var(--c) 55%,transparent)}
+.of-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) 30%,transparent),transparent 55%);pointer-events:none}
+.of-num{position:absolute;right:8px;top:2px;font-size:44px;font-weight:900;line-height:1;color:color-mix(in srgb,var(--c) 28%,transparent);font-family:inherit}
+.of-ico{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c);filter:brightness(1.3)}
+.of-step{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--c);filter:brightness(1.5);margin-top:2px}
+.of-title{font-size:17px;font-weight:800;line-height:1.15;}
+.of-text{font-size:12.5px;line-height:1.45;color:#c4b5fd}
+.of-bar{margin-top:auto;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--c),transparent);}
+
+/* Cover folder: gelap, motif grid, garis neon, logo */
+.of-wrap .folder-root[data-variant='solid'] .folder-face-outer{
+ background:
+  radial-gradient(120% 90% at 85% 0,rgba(217,70,239,.45),transparent 55%),
+  radial-gradient(100% 80% at 0 100%,rgba(34,211,238,.35),transparent 55%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 16px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 16px),
+  linear-gradient(160deg,#4c1d95 0%,#2a1065 55%,#1a0a45 100%);
+ box-shadow:inset 0 0 0 1.5px rgba(232,121,249,.75),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 30px rgba(168,85,247,.35);
+ overflow:hidden}
+.of-wrap .folder-face-outer::before{content:"";position:absolute;left:50%;top:42%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3E%3Cdefs%3E%3ClinearGradient%20id='a'%20x1='4'%20y1='2'%20x2='36'%20y2='38'%20gradientUnits='userSpaceOnUse'%3E%3Cstop%20stop-color='%23a78bfa'/%3E%3Cstop%20offset='.55'%20stop-color='%238b5cf6'/%3E%3Cstop%20offset='1'%20stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='b'%20x1='14'%20y1='8'%20x2='26'%20y2='32'%20gradientUnits='userSpaceOnUse'%3E%3Cstop%20stop-color='%23fff'/%3E%3Cstop%20offset='1'%20stop-color='%23ddd6fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M20%202.5%2035.5%2011.25v17.5L20%2037.5%204.5%2028.75v-17.5L20%202.5Z'%20fill='%23150f2e'%20stroke='url%28%23a%29'%20stroke-width='1.8'%20stroke-linejoin='round'/%3E%3Cpath%20d='M20%207%2031.6%2013.6v12.8L20%2033%208.4%2026.4V13.6L20%207Z'%20fill='url%28%23a%29'%20fill-opacity='.14'/%3E%3Cpath%20d='M22.4%209.5%2012.5%2021.2h6.4l-1.5%209.3%209.9-11.9h-6.5l1.6-9.1Z'%20fill='url%28%23b%29'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.of-wrap .folder-face-outer::after{content:"SUKI CELL  \2022  TOP UP";position:absolute;left:0;right:0;top:80%;bottom:auto;text-align:center;font:800 .62em/1 system-ui,sans-serif;letter-spacing:.28em;color:#f5d0fe;white-space:nowrap;font-size:11px;text-shadow:0 0 8px rgba(217,70,239,.8)}

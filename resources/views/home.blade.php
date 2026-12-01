@@ -2,9 +2,12 @@
 
 @section('content')
 
+{{-- Latar animasi partikel (resources/js/antigravity.js) --}}
+<div data-antigravity class="pointer-events-none fixed inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+
 {{-- ================= HERO ================= --}}
 <section class="relative">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:pb-24 lg:pt-20">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8 lg:pb-24 lg:pt-20">
         <div class="animate-rise">
             <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-violet-200 backdrop-blur">
                 <span class="relative flex h-2 w-2">
@@ -24,7 +27,7 @@
             </p>
 
             <form action="#games" class="mt-8 max-w-xl" onsubmit="event.preventDefault(); document.getElementById('games').scrollIntoView({behavior:'smooth'});">
-                <div class="glass flex items-center gap-2 p-2 pl-4 shadow-[0_20px_60px_-20px_rgb(139_92_246/0.6)]">
+                <div class="glass flex items-center gap-2 p-2 pl-4 shadow-[0_20px_60px_-20px_rgb(139_92_246/0.3)]">
                     <x-icon name="search" class="h-5 w-5 shrink-0 text-slate-400" />
                     <input type="search" data-game-search placeholder="Cari game, mis. Mobile Legends…"
                            class="w-full bg-transparent py-2.5 text-[0.95rem] text-white outline-none placeholder:text-slate-500"
@@ -41,10 +44,10 @@
         </div>
 
         {{-- Ilustrasi dekoratif --}}
-        <div class="relative mx-auto hidden w-full lg:block" style="height:31rem;max-width:36rem" aria-hidden="true">
-            <div class="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-violet-600/40 via-fuchsia-600/25 to-cyan-500/30 blur-3xl"></div>
+        <div class="relative mx-auto w-full max-w-[46rem] lg:h-[31rem]" aria-hidden="true">
+            <div class="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-violet-600/30 via-fuchsia-600/18 to-cyan-500/22 blur-3xl"></div>
 
-            <div style="left:0.75rem;right:0.75rem;top:2.5rem;height:22rem" class="glass absolute animate-float overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-30px_rgb(168_85_247/0.8)]">
+            <div class="glass relative aspect-video w-full animate-float overflow-hidden rounded-[1.5rem] lg:absolute lg:left-2 lg:right-2 lg:top-8 lg:w-auto lg:rounded-[2rem] shadow-[0_30px_80px_-30px_rgb(168_85_247/0.4)]">
                 @if ($hero->count())
                     <div id="hero-slides" data-interval="{{ $heroInterval }}" class="absolute inset-0">
                         @foreach ($hero as $i => $slide)
@@ -72,15 +75,15 @@
                 @endif
             </div>
 
-            <div class="glass absolute -left-2 top-4 flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-2s]">
+            <div class="glass absolute -left-2 top-4 hidden lg:flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-2s]">
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/20 text-amber-300"><x-icon name="bolt" class="h-4 w-4" /></span>
                 Otomatis
             </div>
-            <div class="glass absolute -right-2 top-36 flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-4s]">
+            <div class="glass absolute -right-2 top-40 hidden lg:flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-4s]">
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/20 text-emerald-300"><x-icon name="shield" class="h-4 w-4" /></span>
                 Aman
             </div>
-            <div class="glass absolute bottom-6 left-6 flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-1s]">
+            <div class="glass absolute bottom-6 left-6 hidden lg:flex animate-float items-center gap-2 px-3.5 py-2.5 text-sm font-bold text-white [animation-delay:-1s]">
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400/20 text-cyan-300"><x-icon name="clock" class="h-4 w-4" /></span>
                 24 Jam
             </div>
@@ -152,23 +155,24 @@
         <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Top up dalam 4 langkah</h2>
     </div>
 
-    <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        @foreach ([
-            ['Pilih game', 'Cari game favoritmu lalu buka halaman top up-nya.', 'gamepad'],
-            ['Isi ID & pilih nominal', 'Masukkan ID akun game dan pilih paket yang diinginkan.', 'sliders'],
-            ['Bayar', 'Bayar lewat QRIS, e-wallet, virtual account, atau minimarket.', 'wallet'],
-            ['Item masuk', 'Begitu pembayaran terkonfirmasi, item dikirim otomatis ke akunmu.', 'bolt'],
-        ] as $i => [$title, $text, $icon])
-            <li class="glass relative p-6 transition hover:-translate-y-1 hover:border-white/20">
-                <span class="absolute right-5 top-4 font-display text-5xl font-extrabold text-white/[0.06]">{{ $i + 1 }}</span>
-                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 text-violet-200 ring-1 ring-inset ring-white/10">
-                    <x-icon :name="$icon" class="h-6 w-6" />
-                </span>
-                <h3 class="mt-5 font-display text-lg font-bold text-white">{{ $title }}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-slate-400">{{ $text }}</p>
-            </li>
-        @endforeach
-    </ol>
+    @php
+        $orderSteps = [
+            ['title' => 'Pilih game', 'text' => 'Cari game favoritmu, buka halaman top up.'],
+            ['title' => 'Isi ID & nominal', 'text' => 'Masukkan ID akun dan pilih paket.'],
+            ['title' => 'Bayar', 'text' => 'QRIS, e-wallet, VA bank, atau kartu.'],
+            ['title' => 'Item masuk', 'text' => 'Pembayaran terkonfirmasi, pesanan selesai.'],
+        ];
+    @endphp
+    <p class="mt-3 text-center text-sm text-slate-400">Klik folder untuk membuka, lalu klik kartunya untuk melihat lebih dekat.</p>
+    <div data-order-folder data-steps='@json($orderSteps)' class="relative mx-auto mt-2 flex min-h-[27rem] items-end justify-center overflow-x-clip">
+        <ol data-folder-fallback class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach ($orderSteps as $i => $st)
+                <li class="glass p-5"><span class="text-xs font-bold text-fuchsia-300">Langkah {{ $i + 1 }}</span>
+                    <h3 class="mt-1 font-display font-bold text-white">{{ $st['title'] }}</h3>
+                    <p class="mt-1 text-sm text-slate-400">{{ $st['text'] }}</p></li>
+            @endforeach
+        </ol>
+    </div>
 </section>
 
 {{-- ================= KENAPA ================= --}}
@@ -229,14 +233,32 @@
     </div>
 </section>
 
+{{-- ================= TIM / CREDIT ================= --}}
+@if (($team ?? collect())->isNotEmpty())
+<section id="tim" class="mx-auto max-w-7xl scroll-mt-24 px-4 pt-24 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+        <p class="text-sm font-bold uppercase tracking-widest text-fuchsia-300">Credit</p>
+        <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Tim di balik Suki Cell</h2>
+        <p class="mt-3 text-sm text-slate-400">Arahkan kursor ke kartu untuk melihat anggotanya.</p>
+    </div>
+    <div data-team='@json($team)' class="mt-10 min-h-[18rem]">
+        <ul data-team-fallback class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach ($team as $m)
+                <li class="glass p-4 text-center"><p class="font-bold text-white">{{ $m['name'] }}</p><p class="text-sm text-slate-400">{{ $m['role'] }}</p></li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+@endif
+
 {{-- ================= CTA ================= --}}
 <section class="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
-    <div class="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-violet-600 via-fuchsia-600 to-cyan-600 p-8 text-center sm:p-14">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.25),transparent_55%)]"></div>
+    <div class="glass relative overflow-hidden rounded-[1.75rem] border border-violet-400/20 p-8 text-center sm:p-12">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(124_58_237/0.22),transparent_65%)]"></div>
         <div class="relative">
             <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Siap naik level?</h2>
-            <p class="mx-auto mt-3 max-w-lg text-white/85">Pilih game favoritmu dan selesaikan top up dalam hitungan menit.</p>
-            <a href="#games" class="btn mt-7 bg-white !text-violet-700 shadow-xl hover:-translate-y-0.5">
+            <p class="mx-auto mt-3 max-w-lg text-slate-400">Pilih game favoritmu dan selesaikan top up dalam hitungan menit.</p>
+            <a href="#games" class="btn btn-neon mt-7">
                 Mulai top up <x-icon name="arrow-right" class="h-4 w-4" />
             </a>
         </div>

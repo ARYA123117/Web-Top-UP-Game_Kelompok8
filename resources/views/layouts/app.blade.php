@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', $site->name().' — Top Up Game Cepat, Aman & Otomatis')</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5 35.5 11.25v17.5L20 37.5 4.5 28.75v-17.5Z' fill='%23150f2e' stroke='%238b5cf6' stroke-width='2'/%3E%3Cpath d='M22.4 9.5 12.5 21.2h6.4l-1.5 9.3 9.9-11.9h-6.5l1.6-9.1Z' fill='%23fff'/%3E%3C/svg%3E">
     <meta name="description" content="@yield('description', 'Top up diamond, UC, dan voucher game favoritmu di '.$site->name().'. Pembayaran QRIS, e-wallet & transfer bank, diproses otomatis 24 jam.')">
     <meta name="theme-color" content="#05040c">
     <meta property="og:title" content="@yield('title', $site->name().' — Top Up Game Cepat, Aman & Otomatis')">
@@ -42,12 +43,7 @@
 {{-- Navbar --}}
 <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-ink-950/70 backdrop-blur-xl">
     <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Navigasi utama">
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-[0_8px_24px_-6px_rgb(168_85_247/0.9)]">
-                <x-icon name="bolt" class="h-5 w-5 text-white" />
-            </span>
-            <span class="font-display text-lg font-extrabold tracking-tight text-white">{{ $site->name() }}</span>
-        </a>
+        <a href="{{ route('home') }}" aria-label="{{ $site->name() }}"><x-logo /></a>
 
         <div class="hidden items-center gap-1 md:flex">
             <a href="{{ route('home') }}#games" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white">Top Up</a>
@@ -83,12 +79,7 @@
 <footer class="mt-24 border-t border-white/[0.07] bg-ink-900/60">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600">
-                    <x-icon name="bolt" class="h-5 w-5 text-white" />
-                </span>
-                <span class="font-display text-lg font-extrabold text-white">{{ $site->name() }}</span>
-            </a>
+            <a href="{{ route('home') }}" aria-label="{{ $site->name() }}"><x-logo /></a>
             <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
                 Top up game favoritmu dengan proses otomatis, pembayaran lengkap, dan bantuan cepat lewat WhatsApp.
             </p>

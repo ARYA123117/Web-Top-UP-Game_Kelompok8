@@ -95,14 +95,14 @@
 
     .btn-neon {
         color: #fff;
-        background: linear-gradient(135deg, #7c3aed 0%, #c026d3 55%, #0891b2 120%);
-        box-shadow: 0 10px 34px -10px rgb(168 85 247 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.25);
+        background: linear-gradient(135deg, #6d28d9 0%, #9333ea 60%, #7e22ce 120%);
+        box-shadow: 0 8px 22px -12px rgb(124 58 237 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.12);
     }
 
     .btn-neon:hover:not(:disabled) {
         transform: translateY(-2px);
-        filter: brightness(1.08);
-        box-shadow: 0 16px 44px -10px rgb(192 38 211 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.3);
+        filter: brightness(1.04);
+        box-shadow: 0 12px 28px -12px rgb(124 58 237 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.15);
     }
 
     .btn-ghost {
@@ -163,7 +163,7 @@
 
     /* ---------- Hiasan ---------- */
     .gradient-text {
-        background: linear-gradient(90deg, #c4b5fd 0%, #f0abfc 50%, #67e8f9 100%);
+        background: linear-gradient(90deg, #c4b5fd 0%, #d8b4fe 55%, #a5d8e8 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -182,7 +182,7 @@
         position: absolute;
         border-radius: 9999px;
         filter: blur(90px);
-        opacity: 0.45;
+        opacity: 0.27;
         pointer-events: none;
     }
 
@@ -190,7 +190,7 @@
     .cover-art {
         pointer-events: none;
         background-image:
-            radial-gradient(circle at 82% 14%, rgb(255 255 255 / 0.32), transparent 42%),
+            radial-gradient(circle at 82% 14%, rgb(255 255 255 / 0.14), transparent 42%),
             radial-gradient(circle at 10% 95%, rgb(0 0 0 / 0.35), transparent 55%),
             repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 2px, transparent 2px 16px);
     }
@@ -207,13 +207,13 @@
     .game-card:hover {
         transform: translateY(-6px);
         border-color: rgb(255 255 255 / 0.32);
-        box-shadow: 0 24px 50px -18px var(--glow, rgb(139 92 246 / 0.7));
+        box-shadow: 0 24px 50px -18px var(--glow, rgb(139 92 246 / 0.3));
     }
 
     .game-card .shine {
         position: absolute;
         inset: 0;
-        background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
+        background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.1) 50%, transparent 65%);
         transform: translateX(-120%);
         transition: transform 0.7s ease;
     }

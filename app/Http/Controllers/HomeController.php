@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Game;
 use App\Models\HeroSlide;
+use App\Models\TeamMember;
 use App\Models\Order;
 use App\Models\Setting;
 
@@ -30,6 +31,11 @@ class HomeController extends Controller
         $hero = HeroSlide::query()->active()->orderBy('sort_order')->orderBy('id')->limit(10)->get();
         $heroInterval = max(2, min(15, (int) Setting::get('hero_interval', 4)));
 
-        return view('home', compact('games', 'latest', 'hero', 'heroInterval'));
+        $team = TeamMember::query()->active()->orderBy('sort_order')->orderBy('id')->limit(6)->get()->map(fn ($m) => [
+            'id' => $m->id, 'name' => $m->name, 'role' => $m->role, 'photo' => $m->photo_url,
+            'badge' => $m->badge, 'idLabel' => $m->id_label, 'idValue' => $m->id_value,
+        ])->values();
+
+        return view('home', compact('games', 'latest', 'hero', 'heroInterval', 'team'));
     }
 }

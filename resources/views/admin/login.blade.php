@@ -19,9 +19,7 @@
 
     <div class="w-full max-w-sm">
         <div class="mb-8 text-center">
-            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-[0_16px_40px_-10px_rgb(168_85_247/0.9)]">
-                <x-icon name="bolt" class="h-7 w-7 text-white" />
-            </span>
+            <x-logo :size="64" :text="false" class="mx-auto" />
             <h1 class="mt-5 text-2xl font-extrabold text-white">{{ $site->name() }}</h1>
             <p class="mt-1 text-sm text-slate-400">Masuk ke admin panel</p>
         </div>

@@ -5,7 +5,7 @@
 
 @section('content')
 <p class="text-sm text-slate-400">
-    Banner yang berganti-ganti di kartu besar beranda. Unggah gambar <span class="font-bold text-slate-200">landscape (rasio 3:2, mis. 1200×800 px)</span>,
+    Banner yang berganti-ganti di kartu besar beranda. Unggah gambar <span class="font-bold text-slate-200">landscape 16:9 (mis. 1280×720 px)</span>,
     JPG/PNG/WebP maks. 4 MB. Tanpa gambar, slide tampil sebagai banner gradien dengan teksnya. Pakai gambar yang kamu punya hak pakainya.
 </p>
 

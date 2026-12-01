@@ -93,6 +93,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('hero/{slide}', [Admin\HeroSlideController::class, 'update'])->name('hero.update');
         Route::delete('hero/{slide}', [Admin\HeroSlideController::class, 'destroy'])->name('hero.destroy');
 
+        Route::get('tim', [Admin\TeamMemberController::class, 'index'])->name('team.index');
+        Route::put('tim/{member}', [Admin\TeamMemberController::class, 'update'])->name('team.update');
+
+        Route::get('laporan', [Admin\ReportController::class, 'index'])->name('report.index');
+        Route::get('laporan/unduh', [Admin\ReportController::class, 'download'])->name('report.download');
+
         Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
     });

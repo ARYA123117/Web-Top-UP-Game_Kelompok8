@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Admin') — {{ $site->name() }}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5 35.5 11.25v17.5L20 37.5 4.5 28.75v-17.5Z' fill='%23150f2e' stroke='%238b5cf6' stroke-width='2'/%3E%3Cpath d='M22.4 9.5 12.5 21.2h6.4l-1.5 9.3 9.9-11.9h-6.5l1.6-9.1Z' fill='%23fff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,28 +21,25 @@
         ['admin.games.index', 'Game', 'gamepad', 'admin.games.*'],
         ['admin.products.index', 'Produk', 'cube', 'admin.products.*'],
         ['admin.hero.index', 'Slide hero', 'star', 'admin.hero.*'],
+        ['admin.team.index', 'Tim (credit)', 'star', 'admin.team.*'],
+        ['admin.report.index', 'Laporan', 'receipt', 'admin.report.*'],
         ['admin.settings.edit', 'Pengaturan', 'sliders', 'admin.settings.*'],
     ];
 @endphp
 
 <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="orb -left-40 -top-40 h-[26rem] w-[26rem] bg-violet-700/70"></div>
-    <div class="orb -right-40 bottom-0 h-[24rem] w-[24rem] bg-fuchsia-700/40"></div>
+    <div class="orb -left-40 -top-40 h-[26rem] w-[26rem] bg-violet-700"></div>
+    <div class="orb -right-40 bottom-0 h-[24rem] w-[24rem] bg-fuchsia-700/70"></div>
 </div>
+
+{{-- Latar partikel (resources/js/particles.js) --}}
+<div data-particles="admin" class="pointer-events-none fixed inset-0 -z-10 opacity-50" aria-hidden="true"></div>
 
 <div class="flex min-h-screen flex-col lg:flex-row">
     {{-- Sidebar --}}
     <aside class="border-b border-white/[0.07] bg-ink-900/80 backdrop-blur-xl lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div class="flex items-center justify-between px-5 py-4 lg:block lg:py-6">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600">
-                    <x-icon name="bolt" class="h-5 w-5 text-white" />
-                </span>
-                <span>
-                    <span class="block font-display text-base font-extrabold leading-tight text-white">{{ $site->name() }}</span>
-                    <span class="block text-[0.65rem] font-bold uppercase tracking-widest text-slate-500">Admin panel</span>
-                </span>
-            </a>
+            <a href="{{ route('admin.dashboard') }}"><x-logo :size="34" sub="Admin panel" /></a>
         </div>
 
         <nav class="flex gap-1 overflow-x-auto px-3 pb-3 scroll-thin lg:block lg:space-y-1 lg:overflow-visible lg:pb-0" aria-label="Menu admin">
