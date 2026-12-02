@@ -12,8 +12,8 @@
             "dest": "/public/build/$1"
         },
         {
-            "src": "/(.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico))",
-            "dest": "/public/$1"
+            "src": "/storage/(.*)",
+            "dest": "/public/storage/$1"
         },
         {
             "src": "/(.*)",
