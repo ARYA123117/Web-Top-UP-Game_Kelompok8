@@ -24,7 +24,7 @@
 
 <p class="mt-4 text-sm text-slate-400">
     @if ($site->auto())
-        Harga jual otomatis dihitung dari harga modal + margin (atur di <a href="{{ route('admin.settings.edit') }}" class="font-bold text-violet-300 hover:text-violet-200">Pengaturan</a>).
+        Harga jual otomatis dihitung dari harga modal + margin.
         Jika kamu mengubah harga jual manual, harga itu <span class="font-bold text-slate-200">dikunci</span> dan tidak ditimpa saat sinkron.
     @else
         Atur nominal, harga jual, dan status aktif tiap produk. Produk baru bisa ditambahkan lewat form di bawah.

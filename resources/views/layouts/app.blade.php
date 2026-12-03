@@ -35,8 +35,17 @@
 @endif
 
 @if ($site->maintenance())
-    <div class="bg-amber-500/15 px-4 py-2 text-center text-sm font-semibold text-amber-200 ring-1 ring-inset ring-amber-400/30">
-        Toko sedang maintenance — pemesanan dinonaktifkan sementara.
+    <div role="status" class="relative overflow-hidden border-b border-amber-400/25 bg-[#120c05]">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_140%_at_50%_-40%,rgba(251,191,36,.22),transparent)]"></div>
+        <div class="relative mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400/60"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+            </span>
+            <span class="text-sm font-bold tracking-wide text-amber-200">Sedang maintenance</span>
+            <span class="hidden h-3 w-px bg-amber-400/30 sm:block"></span>
+            <span class="text-xs text-amber-100/70 sm:text-sm">Pemesanan dijeda sementara. Kamu tetap bisa melihat toko dan mengecek pesanan.</span>
+        </div>
     </div>
 @endif
 

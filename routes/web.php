@@ -99,7 +99,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('laporan', [Admin\ReportController::class, 'index'])->name('report.index');
         Route::get('laporan/unduh', [Admin\ReportController::class, 'download'])->name('report.download');
 
-        Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
-        Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+        Route::get('settings', [Admin\AccountController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [Admin\AccountController::class, 'update'])->middleware('throttle:6,1')->name('settings.update');
+        Route::put('settings/maintenance', [Admin\AccountController::class, 'maintenance'])->name('settings.maintenance');
     });
 });
