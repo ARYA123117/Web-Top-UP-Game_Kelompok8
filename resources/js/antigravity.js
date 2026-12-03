@@ -569,8 +569,14 @@ export function mountAntigravity(container, options = {}) {
       }
     };
 
+    let skipFlip = false;
     const frame = now => {
       raf = 0;
+      // saat efek pecah judul berjalan, latar dirender tiap 2 frame supaya efeknya tetap mulus
+      if (window.__shatterBusy && (skipFlip = !skipFlip)) {
+        if (visible && pageVisible) raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!shader) {
         if (lost || !parallel || gl.isContextLost()) return;
         if (!gl.getProgramParameter(linking.program, parallel.COMPLETION_STATUS_KHR)) {

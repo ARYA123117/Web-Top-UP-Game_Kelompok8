@@ -55,7 +55,7 @@ class HeroSlideController extends Controller
         $data = $request->validate([
             'title' => ['nullable', 'string', 'max:60'],
             'subtitle' => ['nullable', 'string', 'max:120'],
-            'link_url' => ['nullable', 'string', 'max:500', 'regex:#^(https?://|/)#'],
+            'link_url' => ['nullable', 'string', 'max:500', 'regex:#^(https?://|/(?!/))#'],
             'color_from' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'color_to' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],

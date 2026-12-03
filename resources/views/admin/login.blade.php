@@ -12,6 +12,7 @@
 </head>
 <body class="flex min-h-screen items-center justify-center px-4">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div data-particles="admin" class="absolute inset-0 opacity-50"></div>
         <div class="orb -left-32 -top-32 h-[28rem] w-[28rem] bg-violet-600"></div>
         <div class="orb -right-40 bottom-0 h-[26rem] w-[26rem] bg-fuchsia-600/70"></div>
         <div class="bg-grid absolute inset-x-0 top-0 h-[40rem]"></div>
