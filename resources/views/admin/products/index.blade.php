@@ -60,14 +60,15 @@
     </form>
 @endif
 
+@php $cols = $site->auto() ? 'lg:grid-cols-[1.6fr_0.8fr_1fr_0.6fr_0.6fr_11rem]' : 'lg:grid-cols-[1.6fr_0.8fr_1fr_0.6fr_11rem]'; @endphp
 <div class="glass mt-5 overflow-hidden">
-    <div class="hidden grid-cols-[1.6fr_0.8fr_1fr_0.6fr_0.6fr_auto] gap-4 border-b border-white/[0.07] px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 lg:grid">
-        <span>Produk</span><span>Modal</span><span>Harga jual</span><span>Aktif</span><span>Kunci</span><span></span>
+    <div class="hidden gap-4 {{ $cols }} gap-4 border-b border-white/[0.07] px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 lg:grid">
+        <span>Produk</span><span>Modal</span><span>Harga jual</span><span>Aktif</span>@if ($site->auto())<span>Kunci</span>@endif<span></span>
     </div>
 
     @forelse ($products as $product)
         <form method="POST" action="{{ route('admin.products.update', $product) }}"
-              class="grid items-center gap-3 border-b border-white/[0.06] px-5 py-4 last:border-b-0 lg:grid-cols-[1.6fr_0.8fr_1fr_0.6fr_0.6fr_auto] lg:gap-4 {{ $product->supplier_available ? '' : 'opacity-60' }}">
+              class="grid items-center gap-3 border-b border-white/[0.06] px-5 py-4 last:border-b-0 {{ $cols }} lg:gap-4 {{ $product->supplier_available ? '' : 'opacity-60' }}">
             @csrf
             @method('PATCH')
 
@@ -91,10 +92,12 @@
                 <span class="lg:hidden">Aktif</span>
             </label>
 
+            @if ($site->auto())
             <label class="flex items-center gap-2 text-sm text-slate-300">
                 <input type="checkbox" name="price_locked" value="1" class="h-4 w-4 accent-violet-500" @checked($product->price_locked)>
                 <span class="lg:hidden">Kunci harga</span>
             </label>
+            @endif
 
             <div class="flex gap-2">
                 <button class="btn btn-ghost btn-sm">Simpan</button>
