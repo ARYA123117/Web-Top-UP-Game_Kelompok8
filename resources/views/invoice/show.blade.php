@@ -499,12 +499,12 @@
             };
 
             const pay = () => {
-                if (!window.snap) { alert('Modul pembayaran belum termuat. Coba muat ulang halaman.'); return; }
-                if (!@json((bool) $clientKey)) { alert('MIDTRANS_CLIENT_KEY di .env masih kosong.'); return; }
+                if (!window.snap) { sukiAlert('Modul pembayaran belum termuat. Coba muat ulang halaman.', {title: 'Pembayaran belum siap'}); return; }
+                if (!@json((bool) $clientKey)) { sukiAlert('MIDTRANS_CLIENT_KEY di .env masih kosong.', {title: 'Konfigurasi belum lengkap'}); return; }
                 window.snap.pay(@json($order->snap_token), {
                     onSuccess: done,
                     onPending: done,
-                    onError: () => alert('Pembayaran gagal diproses. Silakan coba lagi.'),
+                    onError: () => sukiAlert('Pembayaran gagal diproses. Silakan coba lagi.', {title: 'Pembayaran gagal', tone: 'danger'}),
                     onClose: () => {},
                 });
             };

@@ -118,6 +118,7 @@
     </div>
 </footer>
 
+<x-dialog />
 @stack('scripts')
 </body>
 </html>

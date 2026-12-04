@@ -52,6 +52,12 @@
                         <button class="btn btn-sm w-full {{ $game->is_active ? 'btn-ghost' : 'btn-neon' }}">{{ $game->is_active ? 'Sembunyikan' : 'Aktifkan' }}</button>
                     </form>
                 </div>
+                <form method="POST" action="{{ route('admin.games.destroy', $game) }}" class="mt-2"
+                      data-confirm="{{ $game->name }} beserta {{ $game->products_count }} produknya akan dihapus permanen. Kalau game ini sudah punya riwayat pesanan, ia hanya akan disembunyikan." data-confirm-title="Hapus game {{ $game->name }}?" data-confirm-ok="Ya, hapus game" data-confirm-tone="danger">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-danger btn-sm w-full">Hapus game</button>
+                </form>
             </div>
         </div>
     @empty

@@ -28,13 +28,16 @@ class CheckoutController extends Controller
 
         $data = $request->validate([
             'product_id' => ['required', 'integer'],
-            'account_id' => ['required', 'string', 'max:40', 'regex:/^[\p{L}\p{N}_\-\.# ]+$/u'],
+            'account_id' => $game->idIsEmail()
+                ? ['required', 'string', 'email:rfc', 'max:120']
+                : ['required', 'string', 'max:40', 'regex:/^[\p{L}\p{N}_\-\.# ]+$/u'],
             'zone_id' => $zoneRules,
             'contact_whatsapp' => ['required', 'string', 'regex:/^(\+?62|0)8[0-9]{7,12}$/'],
             'contact_email' => ['nullable', 'email', 'max:120'],
         ], [
             'product_id.required' => 'Pilih nominal top up terlebih dahulu.',
             'account_id.required' => 'Masukkan '.$game->id_label.' kamu.',
+            'account_id.email' => 'Format email tidak valid, contoh: nama@gmail.com',
             'account_id.regex' => $game->id_label.' hanya boleh berisi huruf, angka, spasi, dan tanda - _ . #',
             'zone_id.required' => 'Lengkapi '.($game->zone_label ?: 'Zone').' kamu.',
             'zone_id.in' => 'Pilihan '.($game->zone_label ?: 'Zone').' tidak valid.',

@@ -114,7 +114,7 @@
 
 {{-- Form hapus dipisah dari form simpan (tidak boleh bersarang); tombol Hapus terhubung lewat atribut form="" --}}
 @foreach ($products as $product)
-    <form id="delete-{{ $product->id }}" method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Hapus produk ini?')" class="hidden">
+    <form id="delete-{{ $product->id }}" method="POST" action="{{ route('admin.products.destroy', $product) }}" data-confirm="Produk yang sudah pernah dipesan tidak dihapus, hanya dinonaktifkan." data-confirm-title="Hapus produk ini?" data-confirm-ok="Ya, hapus" data-confirm-tone="danger" class="hidden">
         @csrf
         @method('DELETE')
     </form>

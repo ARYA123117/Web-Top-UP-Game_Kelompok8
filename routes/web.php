@@ -72,6 +72,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('games/import', [Admin\GameController::class, 'import'])->name('games.import');
         Route::post('games/import', [Admin\GameController::class, 'importStore'])->name('games.import.store');
         Route::post('games/{game}/toggle', [Admin\GameController::class, 'toggle'])->name('games.toggle');
+        Route::delete('games/{game}', [Admin\GameController::class, 'destroy'])->name('games.destroy');
         Route::post('games', [Admin\GameController::class, 'store'])->name('games.store');
         Route::get('games/{game}/edit', [Admin\GameController::class, 'edit'])->name('games.edit');
         Route::put('games/{game}', [Admin\GameController::class, 'update'])->name('games.update');

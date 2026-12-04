@@ -30,6 +30,12 @@ class Game extends Model
         return $this->hasMany(Product::class);
     }
 
+    /** Game/voucher yang tujuannya berupa email (mis. Google Play, Steam Wallet), bukan ID akun. */
+    public function idIsEmail(): bool
+    {
+        return stripos((string) $this->id_label, 'email') !== false;
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);

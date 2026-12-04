@@ -52,7 +52,7 @@
         <div class="glass space-y-3 p-6">
             <h2 class="font-display text-base font-bold text-white">Tindakan</h2>
             @if (in_array($order->status, ['failed', 'paid', 'processing', 'success'], true))
-                <form method="POST" action="{{ route('admin.orders.refunded', $order) }}" onsubmit="return confirm('Refund pesanan ini? Pesanan dikeluarkan dari omzet dan keluhan ditandai selesai. Kembalikan juga dana di dashboard Midtrans.')">
+                <form method="POST" action="{{ route('admin.orders.refunded', $order) }}" data-confirm="Pesanan dikeluarkan dari omzet dan keluhan ditandai selesai. Kembalikan juga dana di dashboard Midtrans." data-confirm-title="Refund pesanan ini?" data-confirm-ok="Ya, refund" data-confirm-tone="danger">
                     @csrf
                     <button class="btn btn-danger w-full">Refund ke pelanggan</button>
                 </form>

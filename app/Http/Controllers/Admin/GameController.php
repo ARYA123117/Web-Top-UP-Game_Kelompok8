@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Game;
+use App\Models\Order;
 use App\Services\DigiflazzService;
 use App\Services\ProductSyncService;
 use Illuminate\Http\Request;
@@ -58,6 +59,22 @@ class GameController extends Controller
         $game->update(['is_active' => ! $game->is_active]);
 
         return back()->with('success', $game->name.($game->is_active ? ' sekarang tampil di toko.' : ' disembunyikan dari toko.'));
+    }
+
+    public function destroy(Game $game)
+    {
+        // Game yang pernah dipesan tidak boleh dihapus (riwayat pesanan merujuk ke sana): cukup disembunyikan.
+        if (Order::query()->where('game_id', $game->id)->exists()) {
+            $game->update(['is_active' => false]);
+
+            return back()->with('success', $game->name.' sudah punya riwayat pesanan, jadi disembunyikan dari toko (tidak dihapus).');
+        }
+
+        $name = $game->name;
+        $this->deleteUploaded($game->image_url);
+        $game->delete(); // produknya ikut terhapus (cascade)
+
+        return back()->with('success', $name.' dihapus beserta produknya.');
     }
 
     /** Daftar brand game/voucher dari Digiflazz yang belum menjadi game di toko. */

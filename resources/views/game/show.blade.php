@@ -90,9 +90,9 @@
                     <div class="mt-5 grid gap-4 {{ $game->needsZone() ? 'sm:grid-cols-2' : '' }}">
                         <div>
                             <label for="account_id" class="label">{{ strtoupper($game->id_label) }}</label>
-                            <input id="account_id" name="account_id" type="text" inputmode="text" autocomplete="off"
-                                   value="{{ old('account_id') }}" placeholder="Masukkan {{ $game->id_label }}"
-                                   class="input" required maxlength="40">
+                            <input id="account_id" name="account_id" type="{{ $game->idIsEmail() ? 'email' : 'text' }}" inputmode="{{ $game->idIsEmail() ? 'email' : 'text' }}" autocomplete="off"
+                                   value="{{ old('account_id') }}" placeholder="{{ $game->idIsEmail() ? 'contoh: nama@gmail.com' : 'Masukkan '.$game->id_label }}"
+                                   class="input" required maxlength="{{ $game->idIsEmail() ? 120 : 40 }}">
                         </div>
 
                         @if ($game->needsZone())

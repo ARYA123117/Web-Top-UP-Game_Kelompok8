@@ -15,10 +15,13 @@ class NicknameController extends Controller
         abort_unless($game->is_active, 404);
 
         $data = $request->validate([
-            'account_id' => ['required', 'string', 'max:40', 'regex:/^[\p{L}\p{N}_\-\.# ]+$/u'],
+            'account_id' => $game->idIsEmail()
+                ? ['required', 'string', 'email:rfc', 'max:120']
+                : ['required', 'string', 'max:40', 'regex:/^[\p{L}\p{N}_\-\.# ]+$/u'],
             'zone_id' => ['nullable', 'string', 'max:30', 'regex:/^[A-Za-z0-9_\-]+$/'],
         ], [
             'account_id.required' => 'Masukkan '.$game->id_label.' dulu.',
+            'account_id.email' => 'Format email tidak valid.',
             'account_id.regex' => $game->id_label.' tidak valid.',
             'zone_id.regex' => ($game->zone_label ?: 'Zone').' tidak valid.',
         ]);

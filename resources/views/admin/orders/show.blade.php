@@ -107,18 +107,18 @@
                     @endif
 
                     @if (in_array($order->status, ['paid', 'processing'], true))
-                        <form method="POST" action="{{ route('admin.orders.manual', ['order' => $order, 'action' => 'done']) }}" onsubmit="return confirm('Tandai selesai? Pastikan item sudah dikirim ke akun pelanggan.')">
+                        <form method="POST" action="{{ route('admin.orders.manual', ['order' => $order, 'action' => 'done']) }}" data-confirm="Pastikan item sudah dikirim ke akun pelanggan sebelum menandai selesai." data-confirm-title="Tandai selesai?" data-confirm-ok="Ya, tandai selesai" data-confirm-tone="ok">
                             @csrf
                             <button class="btn btn-neon w-full">Tandai selesai (item terkirim)</button>
                         </form>
-                        <form method="POST" action="{{ route('admin.orders.manual', ['order' => $order, 'action' => 'fail']) }}" onsubmit="return confirm('Tandai gagal? Pesanan masuk daftar Perlu refund.')">
+                        <form method="POST" action="{{ route('admin.orders.manual', ['order' => $order, 'action' => 'fail']) }}" data-confirm="Pesanan akan masuk ke daftar Perlu refund." data-confirm-title="Tandai gagal?" data-confirm-ok="Ya, tandai gagal" data-confirm-tone="danger">
                             @csrf
                             <button class="btn btn-danger w-full">Tandai gagal (perlu refund)</button>
                         </form>
                     @endif
 
                     @if (config('suki.mode') === 'manual' ? in_array($order->status, ['pending_payment', 'paid', 'expired'], true) : $order->status === 'pending_payment')
-                        <form method="POST" action="{{ route('admin.orders.manual', ['order' => $order, 'action' => 'cancel']) }}" onsubmit="return confirm('Batalkan pesanan ini?')">
+                        <form method="POST" action="{{ route('admin.orders.manual', ['order' => $order, 'action' => 'cancel']) }}" data-confirm="Pesanan ini akan dibatalkan." data-confirm-title="Batalkan pesanan?" data-confirm-ok="Ya, batalkan" data-confirm-tone="danger">
                             @csrf
                             <button class="btn btn-danger w-full">Batalkan pesanan</button>
                         </form>
@@ -132,7 +132,7 @@
                 </form>
 
                 @if (config('suki.mode') === 'auto' && in_array($order->status, ['failed', 'paid'], true))
-                    <form method="POST" action="{{ route('admin.orders.retry', $order) }}" onsubmit="return confirm('Kirim ulang pesanan ini ke supplier? Pastikan ID tujuan sudah benar dan saldo supplier cukup.')">
+                    <form method="POST" action="{{ route('admin.orders.retry', $order) }}" data-confirm="Pastikan ID tujuan sudah benar dan saldo supplier cukup." data-confirm-title="Kirim ulang ke supplier?" data-confirm-ok="Ya, kirim ulang" data-confirm-tone="warn">
                         @csrf
                         <button class="btn btn-neon w-full">Kirim ulang ke supplier</button>
                     </form>
@@ -141,7 +141,7 @@
                 @endunless
 
                 @if (in_array($order->status, ['failed', 'paid', 'processing', 'success'], true))
-                    <form method="POST" action="{{ route('admin.orders.refunded', $order) }}" onsubmit="return confirm('Refund pesanan ini? Pesanan dikeluarkan dari omzet. Jangan lupa kembalikan dana di dashboard Midtrans.')">
+                    <form method="POST" action="{{ route('admin.orders.refunded', $order) }}" data-confirm="Pesanan dikeluarkan dari omzet. Jangan lupa kembalikan dana di dashboard Midtrans." data-confirm-title="Refund pesanan ini?" data-confirm-ok="Ya, refund" data-confirm-tone="danger">
                         @csrf
                         <button class="btn btn-danger w-full">Refund ke pelanggan</button>
                     </form>

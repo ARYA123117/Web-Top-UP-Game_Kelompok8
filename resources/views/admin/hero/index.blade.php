@@ -68,7 +68,7 @@
                 </form>
             </div>
 
-            <form method="POST" action="{{ route('admin.hero.destroy', $slide) }}" onsubmit="return confirm('Hapus slide ini?')" class="mt-3 text-right">
+            <form method="POST" action="{{ route('admin.hero.destroy', $slide) }}" data-confirm="Slide ini akan dihapus dari halaman depan." data-confirm-title="Hapus slide?" data-confirm-ok="Ya, hapus" data-confirm-tone="danger" class="mt-3 text-right">
                 @csrf @method('DELETE')
                 <button class="text-sm font-bold text-rose-300 hover:text-rose-200">Hapus slide</button>
             </form>
